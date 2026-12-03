@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World in Brief — 3 December 2026</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #172c35; color: #f6f1e7; font: 16px system-ui, sans-serif; }
+nav { padding: 14px 24px; display: flex; gap: 24px; align-items: center; }
+button { font: inherit; background: #f6f1e7; color: #172c35; border: 0; border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+img { display: block; width: 1024px; height: 1024px; margin: 0 auto; }
+body.small img { width: 300px; height: 300px; margin-top: 24px; }
+body.capture nav { display: none; }
+body.capture.small img { margin-top: 0; }
+</style>
+<nav><span>The World in Brief / 03 Dec 2026</span><button id="toggle">Toggle 300px view</button><a href="SOURCES.md" style="color:inherit">Source ledger</a></nav>
+<img src="out/entry.png" width="1024" height="1024" alt="Eight world-news reports dated 3 December 2026: Kyiv attacked, record El Niño, Nepal flood toll revised, Papua violence, G20 exclusions, encryption warning, Senegal migrant losses, and Riyadh missile debris.">
+<script>
+if (location.search.includes('capture')) document.body.classList.add('capture');
+if (location.search.includes('small')) document.body.classList.add('small');
+document.getElementById('toggle').onclick = () => document.body.classList.toggle('small');
+</script>
+</html>

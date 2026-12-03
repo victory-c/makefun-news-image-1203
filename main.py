@@ -28,6 +28,7 @@ class Canvas:
         self.atlas = json.loads(zlib.decompress(Path(__file__).with_name('type.atlas').read_bytes()))
         self.cache = {}
         self.boxes = []
+        self.ink_boxes = []
 
     def rect(self, x, y, w, h, c):
         x0, y0 = max(0, round(x*S)), max(0, round(y*S))
@@ -70,6 +71,12 @@ class Canvas:
             raise ValueError(f'Text overflow: {text!r}, {width:.1f} > {max_width}')
         self.boxes.append([text,round(x,2),round(y,2),round(width,2),size])
         cr,cg,cb=rgb(c)
+        glyphs=self.atlas[f'{font}:{size}']
+        nonspace=[glyphs[ch] for ch in text if not ch.isspace()]
+        if nonspace:
+            top=min(g[3] for g in nonspace)/S
+            bottom=max(g[3]+g[2] for g in nonspace)/S
+            self.ink_boxes.append((text,x,y+top,x+width,y+bottom))
         pen=x*S
         for ch in text:
             key=(font,size,ch)
