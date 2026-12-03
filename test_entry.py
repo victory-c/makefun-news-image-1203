@@ -57,6 +57,17 @@ class EntryTests(unittest.TestCase):
             overlap_y = min(a[4],b[4])-max(a[2],b[2])
             self.assertFalse(overlap_x > 1 and overlap_y > 1,(a,b))
 
+    def test_text_avoids_illustrations(self):
+        illustrations=[(427,233,606,414),(886,303,972,389),
+                       (235,527,331,587),(581,538,659,595),
+                       (902,510,980,568),(280,791,322,837),
+                       (577,807,653,838),(933,790,999,844)]
+        for a in self.canvas.ink_boxes:
+            for x,y,x1,y1 in illustrations:
+                overlap_x=min(a[3],x1)-max(a[1],x)
+                overlap_y=min(a[4],y1)-max(a[2],y)
+                self.assertFalse(overlap_x>1 and overlap_y>1,(a,(x,y,x1,y1)))
+
     def test_oversize_text_rejected(self):
         with self.assertRaises(ValueError):
             self.canvas.text('Too wide',0,0,20,font='bold',max_width=2)

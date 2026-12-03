@@ -27,6 +27,10 @@ Only `entry.png`, a 1024 × 1024 RGB PNG, is shown to the judge. The program nev
 
 Read `SOURCES.md` for source URLs, publication dates, and attribution caveats. These are reports available on the competition day, not a claim of complete end-of-day coverage. Earlier events are presented as newly reported updates or interviews, not as new disasters. The monthly climate anomaly is provisional and is not a declaration that a long-term Paris target has been breached. The Papua toll is attributed to the Guardian because different reports carry different totals. The G20 story is a Reuters report citing Bloomberg, not an independently established invitation list.
 
+## Image preview
+
+![The World in Brief — 3 December 2026](preview.png)
+
 ## Verification
 
 `python3 -P -s test_entry.py` exercises PNG integrity, checksums, dimensions, compressed image length, reproducibility, text bounds, and entry-only output. `preview.html` opens the generated image at native size and offers a thumbnail view. Docker verification details and final measured results are recorded in `VALIDATION.md`.
